@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import org.birdper.whatnext.data.SampleData
 import org.birdper.whatnext.domain.model.Title
 import org.birdper.whatnext.ui.icons.WhatNextIcons
 import org.birdper.whatnext.ui.search.AppBarWithSearch
@@ -211,21 +210,11 @@ fun TitleCard(
 @Preview(showBackground = true)
 @Composable
 private fun TrackedTitlesScreenPreview() {
-    val sampleTitles = SampleData.titlesForPreview.map {
-        Title(
-            id = it.id,
-            name = it.name,
-            previewPosterUrl = null,
-            nextDateEpisode = it.nextDateEpisode,
-            releaseYear = 2000,
-            countries = listOf("Japan")
-        )
-    }
     MaterialTheme {
-        TrackedTitlesContent(
-            uiState = TrackedTitlesUiState.Data(sampleTitles),
-            topBar = {},
-            onRemoveClick = {},
-        )
+//        TrackedTitlesContent(
+//            uiState = TrackedTitlesUiState.Data(sampleTitles),
+//            topBar = {},
+//            onRemoveClick = {},
+//        )
     }
 }
