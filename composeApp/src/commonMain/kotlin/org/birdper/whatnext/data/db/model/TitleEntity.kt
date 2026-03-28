@@ -7,8 +7,9 @@ import androidx.room.PrimaryKey
     tableName = "titles",
 )
 data class TitleEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @PrimaryKey val kpId: Int,
     val name: String,
+    val releaseYear: Int?,
     val previewPosterUrl: String?,
-    val nextDateEpisode: Long?,
+    val countries: List<String>?,
 )

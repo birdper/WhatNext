@@ -1,8 +1,7 @@
-package org.birdper.whatnext.db
+package org.birdper.whatnext.data.db
 
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import org.birdper.whatnext.di.AppDatabase
 import java.io.File
 
 /**

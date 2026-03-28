@@ -2,6 +2,7 @@ package org.birdper.whatnext.di
 
 import org.birdper.whatnext.composeApp.BuildKonfig
 import org.birdper.whatnext.data.TitleRepositoryImpl
+import org.birdper.whatnext.data.db.AppDatabase
 import org.birdper.whatnext.data.remote.api.KpApi
 import org.birdper.whatnext.domain.repository.TitleRepository
 
