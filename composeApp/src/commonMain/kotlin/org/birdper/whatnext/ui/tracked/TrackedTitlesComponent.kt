@@ -4,7 +4,6 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.instancekeeper.retainedInstance
 import org.birdper.whatnext.domain.model.Title
 import org.birdper.whatnext.domain.repository.TitleRepository
-import kotlin.time.Instant
 
 class TrackedTitlesComponent(
     private val titlesRepository: TitleRepository,
@@ -15,7 +14,8 @@ class TrackedTitlesComponent(
         TrackedTitlesFeature(titlesRepository)
     }
 
-    val state = feature.state
+    val trackedState = feature.trackedState
+    val searchState = feature.searchState
     val searchFieldState = feature.searchFieldState
 
 
@@ -24,12 +24,12 @@ class TrackedTitlesComponent(
     }
 
     fun onRemoveFromTracked(title: Title) {
-        feature.removeTitle(title.id)
+        feature.removeTitle(title)
     }
 
-    // TODO перенсти логику сортировки в data/feature
-    private fun sortTitlesByNextDate(titles: List<Title>): Map<Instant?, List<Title>> {
-        return titles.sortedWith(compareBy(nullsLast()) { it.nextDateEpisode })
-            .groupBy { it.nextDateEpisode }
-    }
+//    // TODO перенсти логику сортировки в data/feature
+//    private fun sortTitlesByNextDate(titles: List<Title>): Map<Instant?, List<Title>> {
+//        return titles.sortedWith(compareBy(nullsLast()) { it.nextDateEpisode })
+//            .groupBy { it.nextDateEpisode }
+//    }
 }
