@@ -6,8 +6,8 @@ import io.ktor.client.request.get
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
-import org.birdper.whatnext.data.remote.model.SearchByKeywordResponse
-import org.birdper.whatnext.data.remote.model.SeasonResponse
+import org.birdper.whatnext.data.remote.dto.SearchByKeywordResponse
+import org.birdper.whatnext.data.remote.dto.SeasonResponse
 
 class KpApi(
     private val httpClient: HttpClient,

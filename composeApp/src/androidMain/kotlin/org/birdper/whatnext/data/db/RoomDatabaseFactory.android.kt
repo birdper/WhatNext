@@ -1,9 +1,8 @@
-package org.birdper.whatnext.db
+package org.birdper.whatnext.data.db
 
 import android.content.Context
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import org.birdper.whatnext.di.AppDatabase
 
 fun getDatabaseBuilder(context: Context): RoomDatabase.Builder<AppDatabase> {
     val appContext = context.applicationContext

@@ -1,19 +1,23 @@
 package org.birdper.whatnext.domain.model
 
-import kotlin.time.Instant
-
 data class Title(
-    val id: Int,
+    val kpId: Int,
     val name: String,
-    val previewPosterUrl: String?,
-//    val posterUrl: String,
-//    val description: String,
-//    val nextEpisode: EpisodeInfo?,
-    // for main
-    val nextDateEpisode: Instant?,
-
-//    for search
     val releaseYear: Int?,
+    val previewPosterUrl: String?,
     val countries: List<String>?,
+    //  val posterUrl: String,
+    //  val description: String,
 )
 
+
+data class TrackedTitle(
+    val title: Title,
+    val nextEpisodeInfo: EpisodeInfo?,
+)
+
+
+data class SearchTitle(
+    val title: Title,
+    val isTracked: Boolean,
+)

@@ -5,7 +5,7 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.essenty.instancekeeper.getOrCreateSimple
 import kotlinx.serialization.Serializable
-import org.birdper.whatnext.di.AppDatabase
+import org.birdper.whatnext.data.db.AppDatabase
 import org.birdper.whatnext.di.DataModule
 import org.birdper.whatnext.di.NetworkModule
 import org.birdper.whatnext.ui.tracked.TrackedTitlesComponent

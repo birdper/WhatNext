@@ -6,8 +6,8 @@ import androidx.compose.ui.window.rememberWindowState
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
-import org.birdper.whatnext.db.getDatabaseBuilder
-import org.birdper.whatnext.di.getRoomDatabase
+import org.birdper.whatnext.data.db.getDatabaseBuilder
+import org.birdper.whatnext.data.db.getRoomDatabase
 import org.birdper.whatnext.ui.root.RootComponent
 import org.birdper.whatnext.ui.root.RootContent
 

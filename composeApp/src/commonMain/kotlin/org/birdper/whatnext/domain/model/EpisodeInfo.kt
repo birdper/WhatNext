@@ -1,13 +1,12 @@
 package org.birdper.whatnext.domain.model
 
-import kotlinx.datetime.LocalDate
 import kotlin.time.Instant
 
 data class EpisodeInfo(
-    val id: Long,
-    val season: Int,
-    val number: Int,
-    val title: String,
+    val id: Int,
+    val seasonNumber: Int,
+    val episodeNumber: Int,
+    val episodeTitle: String,
     val airDate: Instant?,
 //    val isReleased: Boolean // airDate <= Today
 )

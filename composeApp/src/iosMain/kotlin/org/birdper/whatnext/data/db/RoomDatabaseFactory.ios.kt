@@ -1,9 +1,8 @@
-package org.birdper.whatnext.db
+package org.birdper.whatnext.data.db
 
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import kotlinx.cinterop.ExperimentalForeignApi
-import org.birdper.whatnext.di.AppDatabase
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask

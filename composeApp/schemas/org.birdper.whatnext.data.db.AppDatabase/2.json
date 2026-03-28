@@ -1,0 +1,144 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "48550398407037fce471736febd7684a",
+    "entities": [
+      {
+        "tableName": "titles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`kpId` INTEGER NOT NULL, `name` TEXT NOT NULL, `releaseYear` INTEGER, `previewPosterUrl` TEXT, `countries` TEXT, PRIMARY KEY(`kpId`))",
+        "fields": [
+          {
+            "fieldPath": "kpId",
+            "columnName": "kpId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "releaseYear",
+            "columnName": "releaseYear",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "previewPosterUrl",
+            "columnName": "previewPosterUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "countries",
+            "columnName": "countries",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "kpId"
+          ]
+        }
+      },
+      {
+        "tableName": "episodes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `titleKpId` INTEGER NOT NULL, `seasonNumber` INTEGER NOT NULL, `episodeNumber` INTEGER NOT NULL, `nameRu` TEXT NOT NULL, `releaseTimestamp` INTEGER, FOREIGN KEY(`titleKpId`) REFERENCES `titles`(`kpId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titleKpId",
+            "columnName": "titleKpId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seasonNumber",
+            "columnName": "seasonNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "episodeNumber",
+            "columnName": "episodeNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameRu",
+            "columnName": "nameRu",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "releaseTimestamp",
+            "columnName": "releaseTimestamp",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_episodes_titleKpId_seasonNumber_episodeNumber",
+            "unique": true,
+            "columnNames": [
+              "titleKpId",
+              "seasonNumber",
+              "episodeNumber"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_episodes_titleKpId_seasonNumber_episodeNumber` ON `${TABLE_NAME}` (`titleKpId`, `seasonNumber`, `episodeNumber`)"
+          },
+          {
+            "name": "index_episodes_titleKpId_releaseTimestamp",
+            "unique": false,
+            "columnNames": [
+              "titleKpId",
+              "releaseTimestamp"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_episodes_titleKpId_releaseTimestamp` ON `${TABLE_NAME}` (`titleKpId`, `releaseTimestamp`)"
+          },
+          {
+            "name": "index_episodes_releaseTimestamp",
+            "unique": false,
+            "columnNames": [
+              "releaseTimestamp"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_episodes_releaseTimestamp` ON `${TABLE_NAME}` (`releaseTimestamp`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "titles",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "titleKpId"
+            ],
+            "referencedColumns": [
+              "kpId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '48550398407037fce471736febd7684a')"
+    ]
+  }
+}

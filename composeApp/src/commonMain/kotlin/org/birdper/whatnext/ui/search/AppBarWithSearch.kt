@@ -1,5 +1,6 @@
 package org.birdper.whatnext.ui.search
 
+import BookmarkAdded
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,7 +49,7 @@ import org.birdper.whatnext.ui.icons.Search
 import org.birdper.whatnext.ui.icons.WhatNextIcons
 import org.birdper.whatnext.ui.icons.filled.BookmarkAdd
 import org.birdper.whatnext.ui.tracked.TrackedTitlesComponent
-import org.birdper.whatnext.ui.tracked.model.TrackedTitlesUiState
+import org.birdper.whatnext.ui.tracked.model.SearchUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,7 +57,7 @@ fun AppBarWithSearch(
     component: TrackedTitlesComponent,
     modifier: Modifier = Modifier,
 ) {
-    val uiState by component.state.collectAsState()
+    val uiState by component.searchState.collectAsState()
 
     val searchBarState = rememberSearchBarState()
     val scrollBehavior = SearchBarDefaults.enterAlwaysSearchBarScrollBehavior()
@@ -81,8 +82,8 @@ fun AppBarWithSearch(
         inputField = inputField,
         colors = SearchBarDefaults.colors(dividerColor = Color.Unspecified),
     ) {
-        when (val state = uiState.searchState) {
-            is TrackedTitlesUiState.Data -> {
+        when (val state = uiState) {
+            is SearchUiState.Data -> {
                 if (state.titles.isEmpty()) {
                     Text("Ничего не найдено")
                 } else {
@@ -96,10 +97,11 @@ fun AppBarWithSearch(
                                 Text("Результаты поиска")
                                 Spacer(modifier = Modifier.height(8.dp))
                             }
-                            items(state.titles) { title ->
+                            items(state.titles) { searchTitle ->
                                 SearchCard(
-                                    title = title,
-                                    onAddToTracked = { component.onSaveToTracked(title) }
+                                    title = searchTitle.title,
+                                    isTracked = searchTitle.isTracked,
+                                    onAddToTracked = { component.onSaveToTracked(searchTitle.title) }
                                 )
                             }
                         }
@@ -107,11 +109,11 @@ fun AppBarWithSearch(
                 }
             }
 
-            TrackedTitlesUiState.Idle -> {}
+            SearchUiState.Idle -> {}
 
-            is TrackedTitlesUiState.Error -> Text("Error")
+            is SearchUiState.Error -> Text("Error")
 
-            TrackedTitlesUiState.Loading -> Text("Loading")
+            SearchUiState.Loading -> Text("Loading")
         }
     }
 
@@ -120,6 +122,7 @@ fun AppBarWithSearch(
 @Composable
 fun SearchCard(
     title: Title,
+    isTracked: Boolean,
     onAddToTracked: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -156,11 +159,19 @@ fun SearchCard(
                         ?: ""
                 )
             }
-            IconButton(onClick = onAddToTracked) {
+            if (isTracked) {
                 Icon(
-                    imageVector = WhatNextIcons.Filled.BookmarkAdd,
-                    contentDescription = "Add to tracked"
+                    imageVector = WhatNextIcons.Filled.BookmarkAdded,
+                    contentDescription = "Title added to tracked"
                 )
+
+            } else {
+                IconButton(onClick = onAddToTracked) {
+                    Icon(
+                        imageVector = WhatNextIcons.Filled.BookmarkAdd,
+                        contentDescription = "Add to tracked"
+                    )
+                }
             }
         }
     }
@@ -221,10 +232,9 @@ private fun SearchInputField(
 @Composable
 private fun SearchCardPreview() {
     val sampleTitle = Title(
-        id = 1,
+        kpId = 1,
         name = "One Piece",
         previewPosterUrl = null,
-        nextDateEpisode = null,
         releaseYear = 2000,
         countries = listOf("Japan", "Canada", "USA")
 
@@ -232,6 +242,7 @@ private fun SearchCardPreview() {
     MaterialTheme {
         SearchCard(
             title = sampleTitle,
+            isTracked = false,
             modifier = Modifier.padding(16.dp),
             onAddToTracked = {},
         )

@@ -36,8 +36,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import org.birdper.whatnext.data.SampleData
 import org.birdper.whatnext.domain.model.Title
+import org.birdper.whatnext.domain.model.TrackedTitle
 import org.birdper.whatnext.ui.icons.WhatNextIcons
 import org.birdper.whatnext.ui.search.AppBarWithSearch
 import org.birdper.whatnext.ui.tracked.model.TrackedTitlesUiState
@@ -49,10 +49,10 @@ fun TrackedTitlesScreen(
     component: TrackedTitlesComponent,
     modifier: Modifier = Modifier,
 ) {
-    val uiState by component.state.collectAsState()
+    val trackedTitlesUiState by component.trackedState.collectAsState()
 
     TrackedTitlesContent(
-        uiState = uiState.trackedListState,
+        uiState = trackedTitlesUiState,
         topBar = { AppBarWithSearch(component) },
         modifier = modifier,
         onRemoveClick = { component.onRemoveFromTracked(it) }
@@ -119,7 +119,7 @@ private fun TrackedTitlesContent(
 @Composable
 fun TitleList(
 //    titles: Map<Instant?, List<Title>>,
-    titles: List<Title>,
+    titles: List<TrackedTitle>,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
     onRemoveClick: (Title) -> Unit,
@@ -128,10 +128,10 @@ fun TitleList(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         contentPadding = contentPadding,
     ) {
-        items(titles) {
+        items(titles) { trackedTitle ->
             TitleCard(
-                title = it,
-                onRemoveClick = { onRemoveClick(it) },
+                title = trackedTitle.title,
+                onRemoveClick = { onRemoveClick(trackedTitle.title) },
             )
         }
 
@@ -211,21 +211,11 @@ fun TitleCard(
 @Preview(showBackground = true)
 @Composable
 private fun TrackedTitlesScreenPreview() {
-    val sampleTitles = SampleData.titlesForPreview.map {
-        Title(
-            id = it.id,
-            name = it.name,
-            previewPosterUrl = null,
-            nextDateEpisode = it.nextDateEpisode,
-            releaseYear = 2000,
-            countries = listOf("Japan")
-        )
-    }
     MaterialTheme {
-        TrackedTitlesContent(
-            uiState = TrackedTitlesUiState.Data(sampleTitles),
-            topBar = {},
-            onRemoveClick = {},
-        )
+//        TrackedTitlesContent(
+//            uiState = TrackedTitlesUiState.Data(sampleTitles),
+//            topBar = {},
+//            onRemoveClick = {},
+//        )
     }
 }

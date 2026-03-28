@@ -2,5 +2,5 @@ package org.birdper.whatnext.ui.icons
 
 object WhatNextIcons {
     object Filled
-    object Rounded
+    object Outlined
 }

@@ -1,4 +1,4 @@
-package org.birdper.whatnext.data.remote.model
+package org.birdper.whatnext.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
