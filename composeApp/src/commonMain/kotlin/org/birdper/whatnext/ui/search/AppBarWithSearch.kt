@@ -1,5 +1,6 @@
 package org.birdper.whatnext.ui.search
 
+import BookmarkAdded
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -221,10 +222,9 @@ private fun SearchInputField(
 @Composable
 private fun SearchCardPreview() {
     val sampleTitle = Title(
-        id = 1,
+        kpId = 1,
         name = "One Piece",
         previewPosterUrl = null,
-        nextDateEpisode = null,
         releaseYear = 2000,
         countries = listOf("Japan", "Canada", "USA")
 

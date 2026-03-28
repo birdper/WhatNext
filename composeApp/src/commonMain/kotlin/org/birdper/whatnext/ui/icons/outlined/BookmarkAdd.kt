@@ -1,4 +1,4 @@
-package org.birdper.whatnext.ui.icons.rounded
+package org.birdper.whatnext.ui.icons.outlined
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 import org.birdper.whatnext.ui.icons.WhatNextIcons
 
-val WhatNextIcons.Rounded.BookmarkAdd: ImageVector
+val WhatNextIcons.Outlined.BookmarkAdd: ImageVector
     get() {
         if (_BookmarkAdd != null) {
             return _BookmarkAdd!!
